@@ -1,1 +1,141 @@
-/* stile AC SMDV */
+/* Stile comune AC SMDV – colori dal logo parrocchiale */
+:root {
+  --blu: #003a80;
+  --azzurro: #5bc3ec;
+  --giallo: #f6e30f;
+  --rosso: #e0312c;
+  --verde: #5aab2d;
+  --sfondo: #f4f8fc;
+  --testo: #1d2733;
+  --grigio: #5d6b7a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+  line-height: 1.5;
+}
+
+/* Intestazione */
+.header {
+  background: linear-gradient(180deg, var(--azzurro) 0%, #ffffff 100%);
+  text-align: center;
+  padding: 28px 16px 20px;
+  border-bottom: 6px solid var(--verde);
+}
+.header img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 58, 128, .25);
+}
+.header .sezione {
+  margin: 14px 0 2px;
+  font-size: .9rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blu);
+  font-weight: 600;
+}
+.header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--blu);
+}
+
+/* Contenuto */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 6px solid var(--blu);
+}
+.card.video { border-left-color: var(--rosso); }
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  color: var(--blu);
+}
+.card p {
+  margin: 0 0 14px;
+  color: var(--grigio);
+}
+.tipo {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #fff;
+  background: var(--blu);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+.card.video .tipo { background: var(--rosso); }
+
+/* Video responsive */
+.video-box {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #000;
+}
+.video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Pulsanti */
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .1s, opacity .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn:hover { opacity: .9; }
+.btn-apri { background: var(--blu); color: #fff; }
+.btn-scarica { background: var(--verde); color: #fff; }
+.btn-youtube { background: var(--rosso); color: #fff; }
+
+/* Piè di pagina */
+footer {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--grigio);
+  padding: 20px 16px 30px;
+  border-top: 4px solid var(--giallo);
+  background: #fff;
+}
+
+@media (max-width: 480px) {
+  .header h1 { font-size: 1.5rem; }
+  .header img { width: 120px; height: 120px; }
+  .btn { flex: 1; text-align: center; }
+}
